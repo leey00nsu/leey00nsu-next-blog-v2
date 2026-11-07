@@ -374,3 +374,167 @@
   margin-bottom: 8px;
   font-size: 14px;
 }
+
+/* The blog companion shares the site's light/dark surfaces with the SDK panel. */
+.blog-chat-companion {
+  --lee-chat-background: var(--background);
+  --lee-chat-foreground: var(--foreground);
+  --lee-chat-muted: var(--muted);
+  --lee-chat-border: var(--border);
+  --companion-avatar-entrance-duration: 600ms;
+  --companion-bubble-entrance-delay: 680ms;
+  --companion-bubble-entrance-duration: 260ms;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.blog-chat-avatar {
+  pointer-events: none;
+}
+.blog-chat-avatar:has(canvas[data-ready='true']) img {
+  visibility: hidden;
+}
+.blog-chat-companion-trigger .blog-chat-avatar-artwork {
+  transform-origin: center bottom;
+  animation: companion-avatar-enter var(--companion-avatar-entrance-duration)
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-play-state: paused;
+}
+.blog-chat-companion-bubble {
+  position: relative;
+  max-width: min(240px, calc(100vw - 2rem));
+  border-radius: 16px;
+  background: #000;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transform-origin: calc(100% - 42px) bottom;
+  animation: companion-bubble-enter var(--companion-bubble-entrance-duration)
+    ease-out var(--companion-bubble-entrance-delay) both;
+  animation-play-state: paused;
+}
+.blog-chat-companion-trigger:has(.blog-chat-avatar canvas[data-ready])
+  .blog-chat-avatar-artwork,
+.blog-chat-companion-trigger:has(.blog-chat-avatar canvas[data-ready])
+  .blog-chat-companion-bubble {
+  animation-play-state: running;
+}
+.blog-chat-companion-bubble::after {
+  position: absolute;
+  right: 42px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  content: '';
+  transform: translateX(50%) rotate(45deg);
+}
+.dark .blog-chat-companion-bubble {
+  background: #fff;
+  color: #000;
+}
+@keyframes companion-avatar-enter {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes companion-bubble-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-chat-companion-trigger .blog-chat-avatar-artwork,
+  .blog-chat-companion-bubble {
+    animation: none;
+  }
+}
+.blog-chat-companion .lee-chat-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 2rem));
+  max-height: min(
+    720px,
+    var(--radix-popover-content-available-height, calc(100dvh - 210px))
+  );
+  box-shadow: 0 12px 42px rgb(0 0 0 / 10%);
+}
+.blog-chat-companion .lee-chat-message-list {
+  min-height: 0;
+  flex: 1;
+}
+.blog-chat-companion .lee-chat-header {
+  flex-shrink: 0;
+}
+.blog-chat-companion .lee-chat-composer {
+  flex-shrink: 0;
+}
+.blog-chat-companion .lee-chat-header p {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.blog-chat-companion .lee-chat-message {
+  font-weight: 400;
+}
+.blog-chat-companion .lee-chat-composer textarea {
+  min-height: 64px;
+  max-height: 128px;
+  resize: none;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 16px;
+}
+.blog-chat-companion .lee-chat-composer .blog-chat-suggestions button {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 400;
+  padding: 6px 10px;
+}
+.blog-chat-companion
+  .lee-chat-composer
+  .blog-chat-suggestions
+  button:hover:not(:disabled) {
+  background: var(--muted);
+}
+.blog-chat-companion .lee-chat-message--user {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.blog-chat-companion .lee-chat-composer form button[type='submit'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.dark .blog-chat-companion .lee-chat-activity {
+  color: var(--muted-foreground);
+}
+.dark .blog-chat-companion .lee-chat-header {
+  color: var(--foreground);
+}
+
+@media (max-width: 639px) {
+  .blog-chat-companion-bubble {
+    transform-origin: calc(100% - 32px) bottom;
+  }
+  .blog-chat-companion-bubble::after {
+    right: 32px;
+  }
+  .blog-chat-companion .lee-chat-message-list {
+    max-height: none;
+  }
+}

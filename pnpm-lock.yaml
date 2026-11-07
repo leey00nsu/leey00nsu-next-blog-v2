@@ -179,6 +179,9 @@ importers:
       next-themes:
         specifier: ^0.3
         version: 0.3.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      open-bot-avatar:
+        specifier: file:vendor/open-bot-avatar
+        version: file:vendor/open-bot-avatar
       openai:
         specifier: ^4
         version: 4.104.0(ws@8.18.3)(zod@4.1.5)
@@ -6662,6 +6665,9 @@ packages:
 
   oniguruma-to-es@4.3.3:
     resolution: {integrity: sha512-rPiZhzC3wXwE59YQMRDodUwwT9FZ9nNBwQQfsd1wfdtlKEyCdRV0avrTcSZ5xlIvGRVPd/cx6ZN45ECmS39xvg==}
+
+  open-bot-avatar@file:vendor/open-bot-avatar:
+    resolution: {directory: vendor/open-bot-avatar, type: directory}
 
   open@10.2.0:
     resolution: {integrity: sha512-YgBpdJHPyQ2UE5x+hlSXcnejzAvD0b22U2OuAP+8OnlJT+PjWPxtgmGqKKc+RgTM63U9gN0YzrYc71R2WT/hTA==}
@@ -15384,6 +15390,8 @@ snapshots:
       oniguruma-parser: 0.12.1
       regex: 6.0.1
       regex-recursion: 6.0.2
+
+  open-bot-avatar@file:vendor/open-bot-avatar: {}
 
   open@10.2.0:
     dependencies:

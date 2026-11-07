@@ -1,209 +1,30 @@
 'use client'
 
-import { useMemo } from 'react'
-import {
-  HttpEventStreamChatTransport,
-  LEE_CHAT_TEXT_PRESETS,
-  LeeChatProvider,
-  LeeChatWidget,
-  type ChatActivityEvent,
-  type LeeChatRequest,
-  type LeeChatResponse,
-} from 'lee-chat-sdk'
-import { ArrowUpRight, MessageCircleMore } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
-import type { BlogChatResponse } from '@/features/chat/model/chat-schema'
-import type { ChatConversationState } from '@/features/chat/model/chat-conversation-state'
 import type { SupportedLocale } from '@/shared/config/constants'
-import { ROUTES } from '@/shared/config/constants'
-import { BlogChatSubmitContent } from '@/widgets/chatbot/ui/blog-chat-submit-content'
+import { BlogChatWidgetView } from '@/widgets/chatbot/ui/blog-chat-widget-view'
 
 const BLOG_CHAT_WIDGET_PATH = {
   VISIBLE_PATH_PATTERN: /^\/(ko|en)\/(blog|about|projects)(\/|$)/,
   BLOG_DETAIL_PATH_PATTERN: /^\/(ko|en)\/blog\/([^/?#]+)$/,
 } as const
-const BLOG_CHAT_SDK = {
-  APP_ID: 'leey00nsu-next-blog',
-  CONVERSATION_ID_PREFIX: 'blog-chat',
-  THEME_PRIMARY_COLOR: '#18181b',
-  THEME_RADIUS: '0.5rem',
-} as const
-
-function resolveCurrentPostSlug(pathname: string): string | undefined {
-  const matchedPath = pathname.match(
-    BLOG_CHAT_WIDGET_PATH.BLOG_DETAIL_PATH_PATTERN,
-  )
-
-  return matchedPath?.[2]
-}
-
-interface BlogChatWidgetViewProps {
-  locale: SupportedLocale
-  currentPostSlug?: string
-  translate: (key: string, values?: Record<string, string | number>) => string
-}
-
-interface BlogChatMessageMetadata {
-  blogChatResponse?: BlogChatResponse
-  conversationState?: ChatConversationState
-}
 
 export function BlogChatWidget() {
   const locale = useLocale() as SupportedLocale
   const pathname = usePathname()
-  const t = useTranslations('chatbot')
-  const currentPostSlug = resolveCurrentPostSlug(pathname)
+  const translate = useTranslations('chatbot')
+  const currentPostSlug = pathname.match(
+    BLOG_CHAT_WIDGET_PATH.BLOG_DETAIL_PATH_PATTERN,
+  )?.[2]
 
-  if (!BLOG_CHAT_WIDGET_PATH.VISIBLE_PATH_PATTERN.test(pathname)) {
-    return null
-  }
+  if (!BLOG_CHAT_WIDGET_PATH.VISIBLE_PATH_PATTERN.test(pathname)) return null
 
   return (
     <BlogChatWidgetView
       locale={locale}
       currentPostSlug={currentPostSlug}
-      translate={t}
+      translate={translate}
     />
-  )
-}
-
-export function BlogChatWidgetView({
-  locale,
-  currentPostSlug,
-  translate,
-}: BlogChatWidgetViewProps) {
-  const t = translate
-  const requestTransport = useMemo(() => {
-    return new HttpEventStreamChatTransport<
-      LeeChatRequest,
-      LeeChatResponse<BlogChatMessageMetadata>,
-      ChatActivityEvent
-    >({
-      endpoint: ROUTES.API.CHAT,
-    })
-  }, [])
-
-  return (
-    <LeeChatProvider<BlogChatMessageMetadata>
-      config={{
-        appId: BLOG_CHAT_SDK.APP_ID,
-        endpoint: ROUTES.API.CHAT,
-        conversation: {
-          id: `${BLOG_CHAT_SDK.CONVERSATION_ID_PREFIX}:${locale}`,
-          kind: 'assistant',
-          metadata: {
-            locale,
-            currentPostSlug,
-          },
-        },
-        metadata: {
-          locale,
-          currentPostSlug,
-        },
-        initialMessage: t('emptyTitle'),
-        persistence: 'localStorage',
-        position: 'bottom-right',
-        features: {
-          attachments: false,
-          realtime: false,
-          operatorConsole: false,
-        },
-        messageStatus: {
-          showSending: false,
-        },
-        texts: {
-          ...LEE_CHAT_TEXT_PRESETS[locale],
-          title: t('title'),
-          subtitle: t('subtitle'),
-          triggerLabel: t('trigger'),
-          placeholder: t('inputPlaceholder'),
-          send: t('send'),
-          sending: t('sending'),
-          messageSending: t('sending'),
-          assistantLoading: t('sending'),
-          error: t('errors.request_failed'),
-          retry: t('send'),
-        },
-        theme: {
-          primaryColor: BLOG_CHAT_SDK.THEME_PRIMARY_COLOR,
-          radius: BLOG_CHAT_SDK.THEME_RADIUS,
-        },
-        className: {
-          root: 'z-[60]',
-        },
-      }}
-      requestTransport={requestTransport}
-    >
-      <LeeChatWidget<BlogChatMessageMetadata>
-        renderMessageFooter={({ message }) => {
-          return (
-            <BlogChatMessageFooter
-              response={message.metadata?.blogChatResponse}
-              translate={t}
-            />
-          )
-        }}
-        renderSubmitContent={({ isSubmitting, isUploading }) => {
-          return (
-            <BlogChatSubmitContent
-              isSubmitting={isSubmitting}
-              isUploading={isUploading}
-            />
-          )
-        }}
-        renderTrigger={({ label, isOpen, toggle }) => {
-          return (
-            <button
-              type="button"
-              aria-label={isOpen ? t('close') : t('open')}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium shadow-lg transition-colors"
-              onClick={toggle}
-            >
-              <MessageCircleMore className="size-5" />
-              {label}
-            </button>
-          )
-        }}
-      />
-    </LeeChatProvider>
-  )
-}
-
-function BlogChatMessageFooter({
-  response,
-  translate,
-}: {
-  response?: BlogChatResponse
-  translate: (key: string, values?: Record<string, string | number>) => string
-}) {
-  const t = translate
-  const hasCitations = Boolean(
-    response?.citations && response.citations.length > 0,
-  )
-
-  if (!hasCitations) {
-    return null
-  }
-
-  return (
-    <div className="mt-3 flex flex-col gap-2 border-t pt-3">
-      <p className="text-muted-foreground mt-1 text-xs">{t('sources')}</p>
-      {response?.citations.map((citation) => (
-        <a
-          key={citation.url}
-          href={citation.url}
-          className="hover:bg-muted/70 flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors"
-        >
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate font-medium">{citation.title}</span>
-            <span className="text-muted-foreground truncate text-xs">
-              {citation.sectionTitle ?? citation.url}
-            </span>
-          </span>
-          <ArrowUpRight className="size-4 shrink-0" />
-        </a>
-      ))}
-    </div>
   )
 }

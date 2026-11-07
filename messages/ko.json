@@ -346,6 +346,35 @@
     "sending": "관련 콘텐츠를 찾고 답변을 정리하고 있어요...",
     "errors": {
       "request_failed": "응답을 가져오는 중 문제가 생겼어요. 잠시 후 다시 시도해주세요."
+    },
+    "companion": {
+      "name": "챗봇",
+      "currentPost": "함께 읽는 글 · {title}",
+      "unread": "개의 읽지 않은 답변",
+      "status": {
+        "idle": "궁금한 게 있으면 불러주세요.",
+        "attentive": "네, 어떤 점이 궁금하세요?",
+        "thinking": "관련 콘텐츠를 살펴보고 있어요.",
+        "happy": "답변을 정리했어요.",
+        "error": "답변을 가져오지 못했어요. 다시 시도해 주세요."
+      },
+      "suggestions": {
+        "label": "추천 질문",
+        "summaryLabel": "이 글 요약",
+        "summaryQuestion": "「{title}」 글의 핵심 내용을 요약해줘.",
+        "topicLabel": "{topic} 쉽게 설명",
+        "topicQuestion": "「{title}」 글에서 다룬 {topic}을 이 글의 내용을 바탕으로 쉽게 설명해줘.",
+        "explainLabel": "핵심 개념 설명",
+        "explainQuestion": "「{title}」 글의 핵심 개념을 쉽게 설명해줘.",
+        "relatedLabel": "이어서 읽을 글",
+        "relatedQuestion": "「{title}」 글과 관련해 이 블로그에서 이어서 읽을 글을 추천해줘.",
+        "postsLabel": "글 추천받기",
+        "postsQuestion": "이 블로그에서 먼저 읽어볼 만한 글을 추천해줘.",
+        "projectsLabel": "프로젝트 둘러보기",
+        "projectsQuestion": "윤수 님이 공개한 프로젝트와 각 프로젝트의 특징을 소개해줘.",
+        "authorLabel": "작성자 소개",
+        "authorQuestion": "이 블로그 작성자인 윤수 님을 소개해줘."
+      }
     }
   },
   "editor": {

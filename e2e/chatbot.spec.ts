@@ -35,7 +35,7 @@ test.describe('블로그 챗봇 위젯', () => {
     })
 
     const closeButton = page
-      .locator('[data-slot="card"]')
+      .getByRole('region', { name: '챗봇', exact: true })
       .getByRole('button', { name: '블로그 Q&A 닫기' })
 
     await closeButton.click()

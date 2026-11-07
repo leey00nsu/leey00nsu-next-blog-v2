@@ -346,6 +346,35 @@
     "sending": "Looking through related posts and drafting an answer...",
     "errors": {
       "request_failed": "Something went wrong while loading a response. Please try again shortly."
+    },
+    "companion": {
+      "name": "Chatbot",
+      "currentPost": "Reading together · {title}",
+      "unread": "unread replies",
+      "status": {
+        "idle": "I’m here if you have a question.",
+        "attentive": "What would you like to know?",
+        "thinking": "Looking through related content.",
+        "happy": "Your answer is ready.",
+        "error": "I couldn’t load an answer. Please try again."
+      },
+      "suggestions": {
+        "label": "Suggested questions",
+        "summaryLabel": "Summarize this post",
+        "summaryQuestion": "Summarize the key points of the post “{title}”.",
+        "topicLabel": "Explain {topic}",
+        "topicQuestion": "Explain {topic} in simple terms using the post “{title}”.",
+        "explainLabel": "Explain the key ideas",
+        "explainQuestion": "Explain the main concepts in the post “{title}” in simple terms.",
+        "relatedLabel": "Read next",
+        "relatedQuestion": "Recommend related posts on this blog to read after “{title}”.",
+        "postsLabel": "Find a post",
+        "postsQuestion": "Which posts on this blog would you recommend reading first?",
+        "projectsLabel": "Explore projects",
+        "projectsQuestion": "Introduce Yoonsu’s public projects and what makes each one useful.",
+        "authorLabel": "Meet the author",
+        "authorQuestion": "Tell me about Yoonsu, the author of this blog."
+      }
     }
   },
   "editor": {

@@ -65,6 +65,17 @@ export type GeneratedPostsMap = Record<
   Record<string, GeneratedPostSerialized>
 >
 
+export interface PostReadingContext {
+  slug: string
+  title: string
+  tags: readonly string[]
+}
+
+export type GeneratedPostReadingContextMap = Record<
+  SupportedLocale,
+  Record<string, PostReadingContext>
+>
+
 export interface ThumbnailMetadata {
   width: number
   height: number

@@ -2,9 +2,23 @@
 
 [한국어](./chatbot.md) · [Back to README](../README.en.md)
 
+## Small companion UI
+
+The orangutan avatar opens the existing Q&A from the bottom-right corner on blog, About and project pages. No invitation text appears beside the avatar; the panel title is `Chatbot`. The SDK provider, local conversation history, citations and activity details stay in place. Navigation updates `currentPostSlug` without resetting the conversation or the input draft.
+
+On initial load, pointer capture starts while the renderer loads. The first frame aligns its gaze before the avatar scales into view over 0.6 seconds. The status bubble follows 0.68 seconds after the entrance starts, with a 0.26-second fade and upward motion. Later mouse movements remain smooth. If canvas is unavailable, the static image enters instead. The bubble uses a black background with white text in light mode and reverses those colors in dark mode. Reduced motion displays both immediately.
+
+Post titles and tags provide summary, concept and related-reading questions without an extra model request. Suggestions are disabled while a draft exists or a request is running. Actual SDK submission and activity events drive the idle, attentive, thinking, completion and error reactions. A black speech bubble above the avatar shows the current status, including active server steps even while the panel is closed. The panel header and activity details retain the same progress. Completion celebrates briefly for 1.8 seconds.
+
+The avatar uses Open Bot Avatar 0.2.0 with depth 6 in one canvas, at up to 20fps. It pauses when hidden or offscreen, honors reduced motion, and keeps a static image if the deferred renderer fails. Desktop and mobile sizes are 84px and 64px. Voice is deferred.
+
+Gaze follows the mouse across the entire viewport, including while a draft is being entered. Each direction is normalized from the avatar's center to the corresponding viewport edge. Leaving the viewport restores the default motion. Touch devices and reduced-motion preferences disable pointer tracking.
+
+`scripts/generate-posts-data.ts` also generates `post-reading-context.generated.ts` with public slugs, titles and tags, keeping full article content out of the suggestion bundle. The pinned MIT engine, source, build and license live in `vendor/open-bot-avatar`; `UPSTREAM.json` records provenance and the geometry subpath exports. Run companion checks with `pnpm exec vitest run widgets/chatbot`.
+
 ## Question flow
 
-Open Blog Q&A from a blog list/detail page or the About page. The default limit is 200 characters per question and 100 requests per day across the service (KST); both are configurable.
+Select the orangutan avatar to ask a question. The default limit is 200 characters per question and 100 requests per day across the service (KST); both are configurable.
 
 1. TypeSafe Jev uses the question and conversation state to decide whether a prepared reply suffices for greetings, chatbot identity, author identity, or contact requests. Otherwise it builds a retrieval plan with the subject, scope, time constraints, and follow-up context. Jev's `llm_planner` is a route label, not a separate LLM Question Planner call.
 2. Grounded questions combine build-generated blog lexical records, curated sources from About/projects/internal assistant documentation, and Postgres (`pgvector`) semantic candidates. Assistant-internal evidence is not turned into a user-facing citation link. If the Postgres index is missing or semantic search fails, matching lexical and curated evidence can still support an answer.

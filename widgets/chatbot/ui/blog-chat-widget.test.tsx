@@ -121,6 +121,17 @@ vi.mock('lee-chat-sdk', () => {
 
       return <div data-testid="lee-chat-widget" />
     },
+    useLeeChat: () => ({
+      isOpen: false,
+      chat: {
+        inputValue: '',
+        isSubmitting: false,
+        submission: {
+          status: 'idle',
+          activity: { status: 'active', steps: [], references: [] },
+        },
+      },
+    }),
   }
 })
 

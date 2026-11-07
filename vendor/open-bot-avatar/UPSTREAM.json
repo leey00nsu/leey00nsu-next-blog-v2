@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/DominikScholz/open-bot-avatar",
+  "commit": "b59a73ac4be67d45a6756ef22309440b27d87682",
+  "version": "0.2.0",
+  "changes": [
+    "Exposed existing geometry, path and motion subpaths for colored surface artwork. Upstream implementation is unchanged."
+  ],
+  "avatarReference": "Code Orangutan A2; approved companion prototype in Codex."
+}

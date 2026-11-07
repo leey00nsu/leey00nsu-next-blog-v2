@@ -1,0 +1,36 @@
+import type { AvatarDefinition } from 'open-bot-avatar'
+
+export const BLOG_CHAT_COMPANION = {
+  FRAME_INTERVAL_MILLISECONDS: 1000 / 20,
+  MAXIMUM_FRAME_DELTA_SECONDS: 0.1,
+  COMPLETION_REACTION_MILLISECONDS: 1800,
+  VIEW_BOX_SIZE: 100,
+  MAXIMUM_PIXEL_RATIO: 2,
+  DEPTH: 6,
+  COLORS: { BODY: '#F66C0B', FACE: '#FFCC89', FEATURES: '#D65500' },
+  FALLBACK_IMAGE: '/chatbot/code-orangutan.webp',
+  GENERAL_TOPICS: [
+    'ai',
+    'development',
+    'retrospective',
+    '개발',
+    '회고',
+  ] as readonly string[],
+  ARTWORK: {
+    FACE: 'M50 33C44 25 34 25 28 31C22 37 23 46 27 51C19 56 19 65 25 72C31 79 41 81 50 81C61 81 71 78 77 71C83 64 80 56 74 52C78 44 76 34 70 29C64 24 56 26 50 33Z',
+    LEFT_EAR: 'M19 38C13 36 11 42 12 46C12 50 14 52 17 53Z',
+    RIGHT_EAR: 'M81 39C87 37 90 43 88 48C87 51 85 53 83 54Z',
+    SMILE:
+      'M43.625 57.075C46.55 60.15 53.075 60.225 56.225 57.15C56.9 56.25 57.875 56.25 58.625 56.775C59.45 57.375 59.6 58.5 58.925 59.4C55.4 64.2 44.9 64.2 41.075 59.475C40.325 58.575 40.55 57.45 41.3 56.85C42.05 56.175 43.025 56.325 43.625 57.075Z',
+  },
+} as const
+
+export const CODE_ORANGUTAN_DEFINITION: AvatarDefinition = {
+  version: 1,
+  id: 'code-orangutan',
+  name: 'Code Orangutan',
+  body: {
+    path: 'M50 12C65 12 77 21 80 33C86 30 92 36 92 45C92 51 89 56 84 58C87 68 82 76 73 80C81 83 86 88 86 92H14C14 85 20 80 27 77C18 72 13 64 16 57C11 55 8 50 8 44C8 35 14 29 21 32C25 20 36 12 50 12Z',
+  },
+  eyes: { x: 50, y: 46, spacing: 18, scale: 1.05 },
+}

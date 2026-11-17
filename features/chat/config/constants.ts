@@ -1,5 +1,9 @@
 import { GENERATED_CHAT_BUILD_VERSION } from '@/features/chat/config/chat-build-version.generated'
 
+const BLOG_CHAT_RESPONSE_FORMAT = {
+  VERSION: 'readable-markdown-v1',
+} as const
+
 export function parseIntegerEnvironmentValue(
   environmentValue: string | undefined,
   fallbackValue: number,
@@ -27,7 +31,10 @@ export function parseNumberEnvironmentValue(
 }
 
 export const BLOG_CHAT = {
-  EVIDENCE_VERSION: GENERATED_CHAT_BUILD_VERSION,
+  EVIDENCE_VERSION: [
+    GENERATED_CHAT_BUILD_VERSION,
+    BLOG_CHAT_RESPONSE_FORMAT.VERSION,
+  ].join(':'),
   INPUT: {
     MAXIMUM_REQUEST_BYTES: 256 * 1024,
     MAXIMUM_HISTORY_ITEM_COUNT: 2,

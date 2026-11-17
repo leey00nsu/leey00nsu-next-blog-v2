@@ -343,8 +343,10 @@
     "inputPlaceholder": "질문을 입력하세요",
     "inputCounter": "{current}/{max}자",
     "send": "질문 보내기",
+    "retry": "다시 시도",
     "sending": "관련 콘텐츠를 찾고 답변을 정리하고 있어요...",
     "errors": {
+      "response_unavailable": "응답을 불러오지 못했어요.",
       "request_failed": "응답을 가져오는 중 문제가 생겼어요. 잠시 후 다시 시도해주세요."
     },
     "companion": {
@@ -353,7 +355,6 @@
       "unread": "개의 읽지 않은 답변",
       "status": {
         "idle": "궁금한 게 있으면 불러주세요.",
-        "attentive": "네, 어떤 점이 궁금하세요?",
         "thinking": "관련 콘텐츠를 살펴보고 있어요.",
         "happy": "답변을 정리했어요.",
         "error": "답변을 가져오지 못했어요. 다시 시도해 주세요."

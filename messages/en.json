@@ -343,8 +343,10 @@
     "inputPlaceholder": "Type your question",
     "inputCounter": "{current}/{max} chars",
     "send": "Send question",
+    "retry": "Try again",
     "sending": "Looking through related posts and drafting an answer...",
     "errors": {
+      "response_unavailable": "Couldn’t load a response.",
       "request_failed": "Something went wrong while loading a response. Please try again shortly."
     },
     "companion": {
@@ -353,7 +355,6 @@
       "unread": "unread replies",
       "status": {
         "idle": "I’m here if you have a question.",
-        "attentive": "What would you like to know?",
         "thinking": "Looking through related content.",
         "happy": "Your answer is ready.",
         "error": "I couldn’t load an answer. Please try again."

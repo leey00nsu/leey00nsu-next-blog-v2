@@ -7,7 +7,6 @@ import {
 } from '@/entities/project/lib/project'
 
 const ABOUT_PROJECT_SLUGS = [
-  'leement',
   'copysinger',
   'blog',
   'leesfield',

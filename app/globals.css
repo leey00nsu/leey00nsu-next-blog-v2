@@ -384,6 +384,8 @@
   --companion-avatar-entrance-duration: 600ms;
   --companion-bubble-entrance-delay: 680ms;
   --companion-bubble-entrance-duration: 260ms;
+  --companion-bubble-update-duration: 240ms;
+  --companion-shimmer-duration: 1.8s;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
 }
@@ -400,27 +402,52 @@
     cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-play-state: paused;
 }
+.blog-chat-companion-bubble-entrance {
+  display: block;
+  transform-origin: calc(100% - 42px) bottom;
+  animation: companion-bubble-enter var(--companion-bubble-entrance-duration)
+    ease-out var(--companion-bubble-entrance-delay) both;
+  animation-play-state: paused;
+}
 .blog-chat-companion-bubble {
+  --companion-bubble-foreground: #fff;
+  display: block;
   position: relative;
   max-width: min(240px, calc(100vw - 2rem));
   border-radius: 16px;
   background: #000;
   padding: 12px 16px;
-  color: #fff;
+  color: var(--companion-bubble-foreground);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
   text-align: center;
   overflow-wrap: anywhere;
   transform-origin: calc(100% - 42px) bottom;
-  animation: companion-bubble-enter var(--companion-bubble-entrance-duration)
-    ease-out var(--companion-bubble-entrance-delay) both;
-  animation-play-state: paused;
+  animation: companion-bubble-update var(--companion-bubble-update-duration)
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.blog-chat-companion-bubble-text {
+  --lee-chat-foreground: var(--companion-bubble-foreground);
+}
+.blog-chat-companion .lee-chat-activity-step-label--active {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--lee-chat-foreground) 48%, transparent) 40%,
+    var(--lee-chat-foreground) 50%,
+    color-mix(in srgb, var(--lee-chat-foreground) 48%, transparent) 60%
+  );
+  background-size: 200% 100%;
+  animation: companion-text-shimmer var(--companion-shimmer-duration) linear
+    infinite;
 }
 .blog-chat-companion-trigger:has(.blog-chat-avatar canvas[data-ready])
   .blog-chat-avatar-artwork,
 .blog-chat-companion-trigger:has(.blog-chat-avatar canvas[data-ready])
-  .blog-chat-companion-bubble {
+  .blog-chat-companion-bubble-entrance {
   animation-play-state: running;
 }
 .blog-chat-companion-bubble::after {
@@ -434,8 +461,8 @@
   transform: translateX(50%) rotate(45deg);
 }
 .dark .blog-chat-companion-bubble {
+  --companion-bubble-foreground: #000;
   background: #fff;
-  color: #000;
 }
 @keyframes companion-avatar-enter {
   from {
@@ -457,9 +484,33 @@
     transform: translateY(0) scale(1);
   }
 }
+@keyframes companion-bubble-update {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes companion-text-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .blog-chat-companion-trigger .blog-chat-avatar-artwork,
+  .blog-chat-companion-bubble-entrance,
   .blog-chat-companion-bubble {
+    animation: none;
+  }
+  .blog-chat-companion .lee-chat-activity-step-label--active {
+    background: none;
+    color: var(--lee-chat-foreground);
     animation: none;
   }
 }
@@ -490,6 +541,47 @@
 .blog-chat-companion .lee-chat-message {
   font-weight: 400;
 }
+.blog-chat-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.blog-chat-answer li + li {
+  margin-top: 0.75rem;
+}
+.blog-chat-companion .blog-chat-answer li > p + p {
+  margin-top: 0.25rem;
+}
+.blog-chat-answer p {
+  white-space: pre-wrap;
+}
+.blog-chat-companion .blog-chat-answer :is(ol, ul) {
+  display: block;
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style-position: outside;
+}
+.blog-chat-companion .blog-chat-answer ol {
+  list-style-type: decimal;
+}
+.blog-chat-companion .blog-chat-answer ul {
+  list-style-type: disc;
+}
+.blog-chat-answer strong {
+  font-weight: 600;
+}
+.blog-chat-answer code {
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.125rem 0.25rem;
+  font-size: 0.875em;
+}
+.blog-chat-answer pre {
+  overflow-x: auto;
+  white-space: pre;
+}
 .blog-chat-companion .lee-chat-composer textarea {
   min-height: 64px;
   max-height: 128px;
@@ -516,6 +608,72 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
+.blog-chat-companion .lee-chat-message--user.lee-chat-message--failed {
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+}
+.blog-chat-companion .lee-chat-message--user.lee-chat-message--failed > p {
+  padding: 10px 12px;
+  border-radius: var(--lee-chat-radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  overflow-wrap: anywhere;
+}
+.blog-chat-message-failure {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.blog-chat-message-failure-description {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--destructive);
+  font-size: 12px;
+  line-height: 20px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.blog-chat-message-failure-description svg {
+  margin-top: 2px;
+}
+.blog-chat-message-retry {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  padding: 7px 11px;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.blog-chat-message-retry:hover:not(:disabled) {
+  background: var(--muted);
+}
+.blog-chat-message-retry:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .blog-chat-message-retry {
+    min-height: 44px;
+  }
+}
 .blog-chat-companion .lee-chat-composer form button[type='submit'] {
   background: var(--primary);
   color: var(--primary-foreground);
@@ -528,6 +686,7 @@
 }
 
 @media (max-width: 639px) {
+  .blog-chat-companion-bubble-entrance,
   .blog-chat-companion-bubble {
     transform-origin: calc(100% - 32px) bottom;
   }

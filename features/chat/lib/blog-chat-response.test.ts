@@ -72,7 +72,7 @@ describe('finalizeBlogChatResponse', () => {
         refusalReason: null,
       },
     })
-    expect(result.answer).toBe('Detailed title와 Short title입니다.')
+    expect(result.answer).toBe('`Detailed title`와 Short title입니다.')
   })
   it('검색 결과 안에 있는 citation만 통과시킨다', () => {
     const result = finalizeBlogChatResponse({
@@ -97,7 +97,7 @@ describe('finalizeBlogChatResponse', () => {
     ])
   })
 
-  it('모델 답변에 포함된 마크다운 문법은 평문으로 정리한다', () => {
+  it('문단·목록·강조·코드를 유지하고 본문 링크는 출처 영역에서만 제공한다', () => {
     const result = finalizeBlogChatResponse({
       locale: 'ko',
       draftAnswer: {
@@ -123,11 +123,13 @@ describe('finalizeBlogChatResponse', () => {
       [
         '핵심 요약',
         '',
-        'staleTime을 늘리면 React Query가 데이터를 더 오래 fresh 상태로 봅니다.',
-        '불필요한 재요청을 줄일 수 있습니다.',
-        '출처를 함께 확인할 수 있습니다.',
+        '**staleTime**을 늘리면 `React Query`가 데이터를 더 오래 fresh 상태로 봅니다.',
+        '- 불필요한 재요청을 줄일 수 있습니다.',
+        '- 출처를 함께 확인할 수 있습니다.',
         '',
+        '```ts',
         'const staleTime = 1_000',
+        '```',
       ].join('\n'),
     )
   })

@@ -213,13 +213,14 @@ describe('BlogChatWidget', () => {
     expect(leeChatProviderMock).not.toHaveBeenCalled()
   })
 
-  it('SDK의 기본 activity UI를 유지하고 블로그 전용 footer와 조작 슬롯만 전달한다', () => {
+  it('SDK의 기본 activity UI를 유지하고 블로그 전용 본문과 footer, 조작 슬롯을 전달한다', () => {
     usePathnameMock.mockReturnValue('/ko/about')
 
     render(<BlogChatWidget />)
 
     expect(leeChatWidgetMock).toHaveBeenCalledWith(
       expect.objectContaining({
+        renderAssistantContent: expect.any(Function),
         renderMessageFooter: expect.any(Function),
         renderSubmitContent: expect.any(Function),
         renderTrigger: expect.any(Function),
@@ -227,9 +228,6 @@ describe('BlogChatWidget', () => {
     )
     expect(leeChatWidgetMock.mock.lastCall?.[0]).not.toHaveProperty(
       'renderAssistantLoading',
-    )
-    expect(leeChatWidgetMock.mock.lastCall?.[0]).not.toHaveProperty(
-      'renderAssistantContent',
     )
   })
 

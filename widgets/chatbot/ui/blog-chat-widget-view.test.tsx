@@ -72,11 +72,31 @@ describe('동반자와 실제 SDK 연결', () => {
     expect(screen.getByTestId('companion-bubble')).toHaveTextContent(
       '궁금한 게 있으면 불러주세요.',
     )
+    const companionBubble = screen.getByTestId('companion-bubble')
+    const initialBubbleMessage = companionBubble.firstElementChild
+    expect(
+      companionBubble.querySelector('.lee-chat-activity-step-label--active'),
+    ).toBeNull()
     await user.click(trigger)
     expect(screen.getByRole('heading', { name: '챗봇' })).toBeInTheDocument()
     expect(
       screen.queryByText('지금 읽는 글에 관해 물어보세요.'),
     ).not.toBeInTheDocument()
+    const input = screen.getByRole('textbox', { name: 'Message' })
+    await user.click(input)
+    await user.type(input, '질문')
+    expect(screen.getByTestId('companion-avatar')).toHaveAttribute(
+      'data-companion-state',
+      'attentive',
+    )
+    expect(screen.getByTestId('companion-status')).toHaveTextContent(
+      koMessages.chatbot.companion.status.idle,
+    )
+    expect(screen.getByTestId('companion-bubble')).toHaveTextContent(
+      koMessages.chatbot.companion.status.idle,
+    )
+    expect(companionBubble.firstElementChild).toBe(initialBubbleMessage)
+    await user.clear(input)
     const currentPost = screen.getByTestId('chat-current-post').textContent!
     await user.click(screen.getByRole('button', { name: '이 글 요약' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce())
@@ -92,6 +112,9 @@ describe('동반자와 실제 SDK 연결', () => {
       'data-companion-state',
       'thinking',
     )
+    expect(
+      companionBubble.querySelector('.lee-chat-activity-step-label--active'),
+    ).toHaveTextContent(koMessages.chatbot.companion.status.thinking)
     expect(screen.getByRole('button', { name: '이 글 요약' })).toBeDisabled()
 
     function emit(type: string, data: unknown) {
@@ -115,6 +138,11 @@ describe('동반자와 실제 SDK 연결', () => {
     expect(screen.getByTestId('companion-bubble')).toHaveTextContent(
       '관련 글을 검색하고 있어요',
     )
+    expect(screen.getByTestId('companion-bubble')).toBe(companionBubble)
+    expect(companionBubble.firstElementChild).toBe(initialBubbleMessage)
+    expect(
+      companionBubble.querySelector('.lee-chat-activity-step-label--active'),
+    ).toHaveTextContent('관련 글을 검색하고 있어요')
     await user.click(trigger)
     expect(screen.getByTestId('companion-bubble')).toHaveAttribute(
       'aria-live',
@@ -128,7 +156,8 @@ describe('동반자와 실제 SDK 연결', () => {
       emit('result', {
         message: {
           id: 'answer-1',
-          content: '검색 근거와 출처를 함께 연결하는 글입니다.',
+          content:
+            '검색 근거와 출처를 함께 연결하는 글입니다.\n\n1. **관련 원문**\n\n   검색과 답변을 연결합니다.',
           metadata: {
             blogChatResponse: {
               citations: [
@@ -156,6 +185,15 @@ describe('동반자와 실제 SDK 연결', () => {
     expect(screen.getByTestId('companion-bubble')).toHaveTextContent(
       '답변을 정리했어요.',
     )
+    expect(
+      companionBubble.querySelector('.lee-chat-activity-step-label--active'),
+    ).toBeNull()
+    expect(
+      screen.getByText('관련 원문', { selector: 'strong' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('검색과 답변을 연결합니다.').closest('li'),
+    ).not.toBeNull()
     expect(screen.getByRole('link', { name: /관련 원문/ })).toHaveAttribute(
       'href',
       `/ko/blog/${POST_SLUG}`,
@@ -219,15 +257,28 @@ describe('동반자와 실제 SDK 연결', () => {
     expect(nextRequest.message.content).toContain('react-query')
   })
 
-  it('실패를 캐릭터 상태에 반영하고 창을 접었다 열어도 대화 기록을 유지한다', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
+  it('질문 아래 실패 안내를 표시하고 같은 질문을 중복 없이 재시도한다', async () => {
+    let retryStreamController:
+      | ReadableStreamDefaultController<Uint8Array>
+      | undefined
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
         new Response(JSON.stringify({ error: 'bad request' }), {
           status: 400,
         }),
-      ),
-    )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              retryStreamController = controller
+            },
+          }),
+          { headers: { 'Content-Type': 'text/event-stream' } },
+        ),
+      )
+    vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
     render(<BlogChatWidgetView locale="ko" translate={translate} />)
     await user.click(screen.getByRole('button', { name: '블로그 Q&A 열기' }))
@@ -238,6 +289,20 @@ describe('동반자와 실제 SDK 연결', () => {
         'error',
       ),
     )
+    expect(
+      screen
+        .getByTestId('companion-bubble')
+        .querySelector('.lee-chat-activity-step-label--active'),
+    ).toBeNull()
+    const failureDescription = screen.getByText('응답을 불러오지 못했어요.')
+    expect(failureDescription.closest('[role="status"]')).not.toBeNull()
+    const failedMessage = failureDescription.closest('article')!
+    expect(
+      within(failedMessage).getByRole('button', { name: '다시 시도' }),
+    ).toBeEnabled()
+    expect(failedMessage.querySelector(':scope > p')).toHaveTextContent(
+      '이 블로그에서 먼저 읽어볼 만한 글을 추천해줘.',
+    )
     const panel = screen.getByRole('region', { name: '챗봇' })
     await user.click(
       within(panel).getByRole('button', { name: '블로그 Q&A 닫기' }),
@@ -245,6 +310,36 @@ describe('동반자와 실제 SDK 연결', () => {
     await user.click(screen.getByRole('button', { name: '블로그 Q&A 열기' }))
     expect(
       screen.getByText('이 블로그에서 먼저 읽어볼 만한 글을 추천해줘.'),
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '다시 시도' }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    expect(
+      screen.queryByText('응답을 불러오지 못했어요.'),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: '다시 시도' }),
+    ).not.toBeInTheDocument()
+    const firstRequest = JSON.parse(fetchMock.mock.calls[0][1].body)
+    const retryRequest = JSON.parse(fetchMock.mock.calls[1][1].body)
+    expect(retryRequest.message.id).toBe(firstRequest.message.id)
+    expect(retryRequest.message.content).toBe(firstRequest.message.content)
+    expect(screen.getAllByText(firstRequest.message.content)).toHaveLength(1)
+
+    await act(async () => {
+      const result = {
+        version: 1,
+        type: 'result',
+        data: { message: { content: '재시도로 받은 답변입니다.' } },
+      }
+      retryStreamController!.enqueue(
+        new TextEncoder().encode(
+          `event: lee-chat\ndata: ${JSON.stringify(result)}\n\n`,
+        ),
+      )
+      retryStreamController!.close()
+    })
+    expect(
+      await screen.findByText('재시도로 받은 답변입니다.'),
     ).toBeInTheDocument()
   })
 })

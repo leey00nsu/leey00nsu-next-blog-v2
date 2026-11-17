@@ -75,7 +75,7 @@ export function BlogChatWidgetView({
           messageSending: translate('sending'),
           assistantLoading: translate('sending'),
           error: translate('errors.request_failed'),
-          retry: translate('send'),
+          retry: translate('retry'),
         },
         theme: {
           primaryColor: BLOG_CHAT_SDK.THEME_PRIMARY_COLOR,

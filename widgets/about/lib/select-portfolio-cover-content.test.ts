@@ -22,7 +22,7 @@ describe('selectPortfolioCoverContent', () => {
       const cover = selectPortfolioCoverContent(content)
 
       expect(cover).toContain(name)
-      expect(cover).toContain('AI Product Engineer · Full-stack Developer')
+      expect(cover).toContain('AI Product Engineer, Full-stack Developer')
       expect(cover).toContain('GitHub:')
       expect(cover).toContain('LinkedIn:')
       expect(cover).toContain('mailto:')

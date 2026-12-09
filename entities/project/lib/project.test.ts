@@ -7,33 +7,36 @@ import {
 } from '@/entities/project/lib/project'
 
 const ABOUT_PROJECT_SLUGS = [
+  'foodle',
   'copysinger',
-  'blog',
   'leesfield',
   'lee-spec-kit',
+  'blog',
   'leemage',
 ] as const
 
 const DEPLOYED_PROJECT_SLUGS = [
+  'foodle',
   'leement',
   'copysinger',
   'day-7',
   'stock-aquarium',
-  'blog',
   'leesfield',
   'lee-spec-kit',
+  'blog',
   'leemage',
   'syu-character-maker',
 ] as const
 
 const PUBLISHED_AND_DEPLOYED_PROJECT_SLUGS = [
+  'foodle',
   'leement',
   'copysinger',
   'day-7',
   'stock-aquarium',
-  'blog',
   'leesfield',
   'lee-spec-kit',
+  'blog',
   'leemage',
   'syu-character-maker',
 ] as const
@@ -55,9 +58,18 @@ const PROJECT_CONTENT_HEADINGS = {
   ],
 } as const
 
+const PROJECT_CHALLENGES_HEADINGS = {
+  ko: ['## 프로젝트 소개', '## 주요 기능', '## 핵심 문제와 해결'],
+  en: [
+    '## Project Overview',
+    '## Key Features',
+    '## Key Challenges and Solutions',
+  ],
+} as const
+
 describe('project queries', () => {
   it.each(['ko', 'en'] as const)(
-    '%s 소개 프로젝트를 기간 기준으로 정렬하고 초안을 제외한다',
+    '%s 소개 프로젝트를 시작일 내림차순으로 정렬하고 초안을 제외한다',
     async (locale) => {
       const projects = await getAllProjects(locale)
 
@@ -68,7 +80,7 @@ describe('project queries', () => {
   )
 
   it.each(['ko', 'en'] as const)(
-    '%s 배포 프로젝트를 기간 기준으로 정렬하고 배포된 초안을 포함한다',
+    '%s 배포 프로젝트를 시작일 내림차순으로 정렬하고 배포된 초안을 포함한다',
     async (locale) => {
       const projects = await getDeployedProjects(locale)
 
@@ -79,7 +91,7 @@ describe('project queries', () => {
   )
 
   it.each(['ko', 'en'] as const)(
-    '%s 공개·배포 프로젝트를 중복 없이 합쳐 기간 기준으로 정렬한다',
+    '%s 공개·배포 프로젝트를 중복 없이 합쳐 시작일 내림차순으로 정렬한다',
     async (locale) => {
       const projects = await getPublishedAndDeployedProjects(locale)
 
@@ -90,6 +102,8 @@ describe('project queries', () => {
   )
 
   it.each([
+    ['foodle', 'ko'],
+    ['foodle', 'en'],
     ['copysinger', 'ko'],
     ['copysinger', 'en'],
     ['day-7', 'ko'],
@@ -104,14 +118,8 @@ describe('project queries', () => {
       expect(project).not.toBeNull()
 
       const headings =
-        slug === 'copysinger'
-          ? locale === 'ko'
-            ? ['## 프로젝트 소개', '## 주요 기능', '## 핵심 문제와 해결']
-            : [
-                '## Project Overview',
-                '## Key Features',
-                '## Key Challenges and Solutions',
-              ]
+        slug === 'foodle' || slug === 'copysinger'
+          ? PROJECT_CHALLENGES_HEADINGS[locale]
           : PROJECT_CONTENT_HEADINGS[locale]
       for (const heading of headings) {
         expect(project?.content).toContain(heading)

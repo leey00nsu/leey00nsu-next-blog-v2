@@ -1,0 +1,71 @@
+---
+slug: foodle
+title: Foodle
+summary: A daily AI guessing game that combines food and Wordle, where you identify three key ingredients from a dish photo
+keyFeatures:
+  - Guess three key ingredients from pixel icons without signing in, then immediately compare your dish photo with the target
+  - Spoiler-free emoji sharing, daily leaderboards, and a play calendar and cookbook in Korean and English
+  - A 120-ingredient catalog and a pipeline that pre-generates 220 combination photos every day with OpenAI and Leesfield
+links:
+  github: https://github.com/leey00nsu/foodle
+  demo: https://foodle.code-orangutan.site/en
+period:
+  start: 2026-11
+  end: 2026-12
+techStacks:
+  - Next.js
+  - TypeScript
+  - next-intl
+  - Tailwind CSS
+  - TanStack Query
+  - Zustand
+  - PostgreSQL
+  - Drizzle ORM
+  - OpenAI API
+thumbnail: /public/projects/foodle/favicon-chef.png
+draft: false
+type: solo
+deployment:
+  status: active
+  kind: service
+  category: interactiveContent
+  url: https://foodle.code-orangutan.site/en
+  coverImage: /public/projects/foodle/foodle-og.png
+---
+
+![Foodle logo beside a bowl of bibimbap](/public/projects/foodle/foodle-og.png)
+
+## Project Overview
+
+GitHub : [https://github.com/leey00nsu/foodle](https://github.com/leey00nsu/foodle)
+Demo : [https://foodle.code-orangutan.site/en](https://foodle.code-orangutan.site/en)
+
+Foodle combines food and Wordle into **a daily AI guessing game where you identify three key ingredients from a dish photo**. A new puzzle opens at midnight Korea Standard Time. You can play without an account and have up to three tries to pick three of the twelve ingredients shown as pixel-art icons.
+
+Submitting a guess reveals the names of your picks and whether each one was correct. You can immediately compare the target dish with a photo of the dish made from your chosen ingredients. The full recipe is revealed when you solve the puzzle or use all three tries.
+
+## Key Features
+
+- **Pixel-art ingredient guessing** · Look at the target dish and pick three of twelve ingredients shown as unlabeled pixel icons. Submitting reveals the photo for your combination, the names of your picks, and whether each was correct. Correct picks stay locked in, and incorrect picks are ruled out on the next try.
+- **Play history and sharing without an account** · Play history is stored in your browser. View it on the calendar and browse past dishes in the cookbook in Korean or English. Share a spoiler-free emoji result or join the daily leaderboard with a nickname.
+- **Automated puzzle creation and solo review** · A separate worker uses the catalog of 120 ingredients to prepare 220 combination photos for the next day's puzzle. The admin console lets one operator plan monthly menus, track daily puzzle status, and review the photos.
+
+## Key Challenges and Solutions
+
+### Making ingredients identifiable from the photos
+
+The first version grouped ingredients by role and showed their Korean names up front. Players could narrow down their picks from the categories and labels without studying the dish, taking some of the challenge out of the puzzle. Mixing all the candidates together and showing only pixel icons exposed **a visual mismatch between the icons and the dish photos**. For example, the beef pho photo showed thin slices of beef, while the corresponding card showed a grilled steak. Players could recognize the beef in the photo and still struggle to match it to the right card. If the framing or background changed between combinations, a photo from an incorrect guess was also harder to use as a clue.
+
+I **separated ingredient identity in the catalog from how each ingredient appears in the dish prompt**.
+
+- **Standardized catalog of 120 ingredients** · I gave each catalog entry a canonical name, a unique ID, and a representative pixel icon. Entries such as `beef` and `egg` can be reused across dishes, preventing duplicate entries for synonyms and keeping icons consistent.
+- **One daily blueprint and a shared seed** · The language model generates a single blueprint for the day in place of 220 individual prompts. It describes the common dish base excluding toppings, the serving vessel and lighting, and how each of the twelve candidates is cut, cooked, and arranged. The server uses the same seed and shared conditions for every combination and adds the descriptions of the three selected ingredients.
+- **Grading by ingredient ID and progressive reveals** · The server grades guesses against predefined ingredient IDs. It reveals names and correctness for the submitted ingredients, so even incorrect picks can help guide the next guess.
+
+### Preparing 220 images a day at a manageable cost
+
+Choosing three of twelve ingredients gives 220 unordered combinations every day. Generating photos on submission would make players wait. Commercial APIs such as GPT Image and Nano Banana were straightforward to integrate for pre-generation, but per-image charges would add up across daily batches. The game needed a way to keep that recurring cost manageable.
+
+I reused Leesfield, an image generation service I had built, to **serve Z-Image Turbo on an NVIDIA L40S GPU on Modal**. Foodle's worker submits all 220 prompts to Leesfield as one bulk request and saves each result as the asset becomes available. After publication, the game returns the stored photo with the score for each submission, so players can compare dishes without waiting for generation.
+
+From batch submission to the last saved image, the process averaged **about 7 minutes 16 seconds**, and L40S worker usage cost **about $0.22** on average. Using the comparison rates of $0.039 per image for Nano Banana and $0.042 per image for GPT Image 1 at medium quality, generating the same 220 images would cost about $8.58 and $9.24, respectively. The L40S worker cost was about 97% lower.

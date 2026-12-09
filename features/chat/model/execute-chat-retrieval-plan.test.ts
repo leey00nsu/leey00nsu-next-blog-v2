@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { getPublishedAndDeployedProjects } from '@/entities/project/lib/project'
 import type { ChatEvidenceRecord } from '@/features/chat/model/chat-evidence'
 import type { ChatRetrievalPlan } from '@/features/chat/model/chat-retrieval-plan'
 import { executeChatRetrievalPlan } from '@/features/chat/model/execute-chat-retrieval-plan'
@@ -142,8 +143,14 @@ describe('executeChatRetrievalPlan', () => {
     })
     expect(result).toMatchObject({ kind: 'direct' })
     if (result.kind !== 'direct') throw new Error('Expected a direct catalog response.')
-    expect(result.response.citations).toHaveLength(8)
-    expect(result.response.answer).toContain('github.com')
+    const projects = await getPublishedAndDeployedProjects('ko')
+    const projectsWithRepositories = projects.filter(
+      (project) => project.links.github,
+    )
+    expect(result.response.citations).toHaveLength(
+      projectsWithRepositories.length,
+    )
+    expect(result.response.answer).toContain('https://github.com/leey00nsu/foodle')
   })
   it.each(['latest', 'oldest'] as const)(
     '%s metadata는 날짜가 없는 항목을 고르지 않는다',

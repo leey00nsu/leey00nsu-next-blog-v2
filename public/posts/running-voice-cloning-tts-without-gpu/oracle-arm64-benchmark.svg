@@ -10,7 +10,7 @@
 
   <rect width="1280" height="720" fill="#FBFAF7"/>
   <text x="48" y="64" fill="#111111" font-size="28" font-weight="800" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Supertonic은 실시간보다 빠르고, Audio8은 더 오래 걸렸다</text>
-  <text x="48" y="96" fill="#595959" font-size="12" font-weight="500" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Oracle Ampere A1 · 공개 HTTPS 전체 응답 시간 ÷ 생성 음성 길이 · 성공 요청 평균</text>
+  <text x="48" y="96" fill="#595959" font-size="12" font-weight="500" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Oracle Ampere A1, 공개 HTTPS 전체 응답 시간 ÷ 생성 음성 길이, 성공 요청 평균</text>
   <rect x="1184" y="40" width="48" height="32" rx="8" fill="#FBFAF7" stroke="#111111" stroke-width="1.2"/>
   <text x="1208" y="61" fill="#111111" font-size="12" font-weight="700" text-anchor="middle" font-family="'SF Mono','Menlo','Consolas',monospace">03</text>
 
@@ -28,7 +28,7 @@
   <text x="112" y="388" fill="#595959" font-size="8" text-anchor="end" font-family="'SF Mono','Menlo','Consolas',monospace">2.0</text>
   <text x="112" y="468" fill="#2563EB" font-size="8" font-weight="700" text-anchor="end" font-family="'SF Mono','Menlo','Consolas',monospace">1.0</text>
   <text x="112" y="548" fill="#595959" font-size="8" text-anchor="end" font-family="'SF Mono','Menlo','Consolas',monospace">0</text>
-  <text x="48" y="348" fill="#595959" font-size="8" text-anchor="middle" transform="rotate(-90 48 348)" font-family="'SF Mono','Menlo','Consolas',monospace" letter-spacing="1.2">RTF · 낮을수록 빠름</text>
+  <text x="48" y="348" fill="#595959" font-size="8" text-anchor="middle" transform="rotate(-90 48 348)" font-family="'SF Mono','Menlo','Consolas',monospace" letter-spacing="1.2">RTF, 낮을수록 빠름</text>
 
   <rect x="228" y="487.28" width="80" height="56.72" fill="#111111"/>
   <rect x="332" y="191.52" width="80" height="352.48" fill="#F4B9A4" stroke="#BD746D" stroke-width="1.2"/>
@@ -42,23 +42,23 @@
   <text x="604" y="492" fill="#111111" font-size="12" font-weight="700" text-anchor="middle" font-family="'SF Mono','Menlo','Consolas',monospace">0.496</text>
   <text x="708" y="199" fill="#BD746D" font-size="12" font-weight="700" text-anchor="middle" font-family="'SF Mono','Menlo','Consolas',monospace">4.171</text>
   <text x="656" y="576" fill="#111111" font-size="16" font-weight="700" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">여러 줄</text>
-  <text x="656" y="596" fill="#737373" font-size="12" font-weight="500" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Supertonic 93자 · Audio8 97자</text>
+  <text x="656" y="596" fill="#737373" font-size="12" font-weight="500" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Supertonic 93자, Audio8 97자</text>
 
   <rect x="900" y="507.84" width="80" height="36.16" fill="#111111"/>
   <rect x="1004" y="187.84" width="80" height="356.16" fill="#F4B9A4" stroke="#BD746D" stroke-width="1.2"/>
   <text x="940" y="496" fill="#111111" font-size="12" font-weight="700" text-anchor="middle" font-family="'SF Mono','Menlo','Consolas',monospace">0.452</text>
   <text x="1044" y="176" fill="#BD746D" font-size="12" font-weight="700" text-anchor="middle" font-family="'SF Mono','Menlo','Consolas',monospace">4.452</text>
   <text x="992" y="576" fill="#111111" font-size="16" font-weight="700" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">문단</text>
-  <text x="992" y="596" fill="#737373" font-size="12" font-weight="500" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Supertonic 206자 · Audio8 215자</text>
+  <text x="992" y="596" fill="#737373" font-size="12" font-weight="500" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Supertonic 206자, Audio8 215자</text>
 
   <text x="1192" y="454" fill="#2563EB" font-size="12" font-weight="600" text-anchor="end" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">실시간 기준 RTF 1.0</text>
 
   <line x1="48" y1="624" x2="1232" y2="624" stroke="rgba(17,17,17,0.12)" stroke-width="0.8"/>
   <rect x="48" y="644" width="16" height="16" fill="#111111"/>
   <text x="76" y="657" fill="#111111" font-size="12" font-weight="600" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Supertonic 3</text>
-  <text x="184" y="657" fill="#737373" font-size="12" font-weight="500" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">CPU 2 cores · 4GB · 5 steps</text>
+  <text x="184" y="657" fill="#737373" font-size="12" font-weight="500" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">CPU 2 cores, 4GB, 5 steps</text>
   <rect x="484" y="644" width="16" height="16" fill="#F4B9A4" stroke="#BD746D" stroke-width="1.2"/>
   <text x="512" y="657" fill="#111111" font-size="12" font-weight="600" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">Audio8 0.1B</text>
-  <text x="624" y="657" fill="#737373" font-size="12" font-weight="500" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">CPU 4 cores · 6GB · top_k=1</text>
-  <text x="1232" y="657" fill="#737373" font-size="12" font-weight="500" text-anchor="end" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">동일 서버의 실제 운영 설정 · 입력 길이는 유사하지만 동일하지 않음</text>
+  <text x="624" y="657" fill="#737373" font-size="12" font-weight="500" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">CPU 4 cores, 6GB, top_k=1</text>
+  <text x="1232" y="657" fill="#737373" font-size="12" font-weight="500" text-anchor="end" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">동일 서버의 실제 운영 설정, 입력 길이는 유사하지만 동일하지 않음</text>
 </svg>

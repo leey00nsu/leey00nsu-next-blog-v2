@@ -64,7 +64,7 @@ Supertonic에도 공식 custom voice 제작 도구인 Voice Builder가 있었습
 
 간단히 말하면 먼저 문장의 재생 시간을 정하고, 그 길이에 맞는 압축 음성을 만든 다음, 마지막에 우리가 듣는 파형으로 복원합니다. 중간 표현을 작게 유지하고 여러 구간을 함께 처리하기 때문에 작은 모델에서도 합성이 빠릅니다.
 
-![문자 입력과 voice JSON의 style_dp·style_ttl이 duration predictor와 flow matching을 거쳐 44.1kHz 음성으로 합성되는 Supertonic 3 구조](/public/posts/running-voice-cloning-tts-without-gpu/supertonic-inference-pipeline.svg)
+![문자 입력과 voice JSON의 style_dp, style_ttl이 duration predictor와 flow matching을 거쳐 44.1kHz 음성으로 합성되는 Supertonic 3 구조](/public/posts/running-voice-cloning-tts-without-gpu/supertonic-inference-pipeline.svg)
 
 custom voice JSON은 전체 모델을 복사한 파일이 아닙니다. [공식 SDK의 custom voice 사용법](https://supertone-inc.github.io/supertonic-py/quickstart/)과 [공개된 voice style 파일](https://huggingface.co/Supertone/supertonic-3/tree/main/voice_styles)을 보면, 두 개의 tensor를 `data`와 `dims`로 나눠 저장합니다.
 
@@ -213,19 +213,19 @@ Supertonic의 목소리 생성부터 등록, 합성 설정까지 정리한 뒤 �
 
 <AudioSample
   title="1. 원본 레퍼런스"
-  description="13.74초 · 원본 MP3 · Supertonic 분석에는 앞의 12초 사용"
+  description="13.74초, 원본 MP3, Supertonic 분석에는 앞의 12초 사용"
   src="/posts/running-voice-cloning-tts-without-gpu/adam-reference.mp3"
 />
 
 <AudioSample
   title="2. Supertonic 3 생성 결과"
-  description="22.38초 · Oracle ARM64 · 5 steps · 44.1kHz mono WAV"
+  description="22.38초, Oracle ARM64, 5 steps, 44.1kHz mono WAV"
   src="/posts/running-voice-cloning-tts-without-gpu/adam-supertonic3-oracle-steps5.wav"
 />
 
 <AudioSample
   title="3. Audio8 0.1B 생성 결과"
-  description="13.37초 · Oracle Ampere A1 4 OCPU · top_k 1 · seed 42 · 44.1kHz mono WAV"
+  description="13.37초, Oracle Ampere A1 4 OCPU, top_k 1, seed 42, 44.1kHz mono WAV"
   src="/posts/running-voice-cloning-tts-without-gpu/adam-audio8-01b-oracle-same-script.wav"
 />
 
@@ -237,14 +237,14 @@ Supertonic의 목소리 생성부터 등록, 합성 설정까지 정리한 뒤 �
 
 | 모델 | 제한 자원 | 입력 | 응답 시간 | 생성 음성 | RTF | 재생 시간 대비 속도 |
 |---|---|---|---:|---:|---:|---:|
-| Supertonic 3 | CPU 2 cores · 4GB | 한 줄, 27자 | 3.36초 | 4.74초 | 0.709 | 1.41× |
-| Audio8 0.1B | CPU 4 cores · 6GB | 한 줄, 27자 | 14.12초 | 3.20초 | 4.406 | 0.23× |
-| Supertonic 3 | CPU 2 cores · 4GB | 여러 줄, 93자 | 6.98초 | 14.07초 | 0.496 | 2.02× |
-| Audio8 0.1B | CPU 4 cores · 6GB | 여러 줄, 97자 | 44.56초 | 10.68초 | 4.171 | 0.24× |
-| Supertonic 3 | CPU 2 cores · 4GB | 문단, 206자 | 13.87초 | 30.67초 | 0.452 | 2.21× |
-| Audio8 0.1B | CPU 4 cores · 6GB | 문단, 215자 | 101.32초 | 22.76초 | 4.452 | 0.22× |
+| Supertonic 3 | CPU 2 cores, 4GB | 한 줄, 27자 | 3.36초 | 4.74초 | 0.709 | 1.41× |
+| Audio8 0.1B | CPU 4 cores, 6GB | 한 줄, 27자 | 14.12초 | 3.20초 | 4.406 | 0.23× |
+| Supertonic 3 | CPU 2 cores, 4GB | 여러 줄, 93자 | 6.98초 | 14.07초 | 0.496 | 2.02× |
+| Audio8 0.1B | CPU 4 cores, 6GB | 여러 줄, 97자 | 44.56초 | 10.68초 | 4.171 | 0.24× |
+| Supertonic 3 | CPU 2 cores, 4GB | 문단, 206자 | 13.87초 | 30.67초 | 0.452 | 2.21× |
+| Audio8 0.1B | CPU 4 cores, 6GB | 문단, 215자 | 101.32초 | 22.76초 | 4.452 | 0.22× |
 
-![Oracle ARM64에서 Supertonic 3와 Audio8 0.1B의 한 줄·여러 줄·문단 RTF를 비교한 차트](/public/posts/running-voice-cloning-tts-without-gpu/oracle-arm64-benchmark.svg)
+![Oracle ARM64에서 Supertonic 3와 Audio8 0.1B의 한 줄, 여러 줄, 문단 RTF를 비교한 차트](/public/posts/running-voice-cloning-tts-without-gpu/oracle-arm64-benchmark.svg)
 
 RTF(Real-Time Factor)는 `응답 시간 ÷ 생성된 음성 길이`입니다. 1보다 작으면 재생 시간보다 빠르게 생성했다는 뜻입니다. Supertonic은 문장이 길어질수록 요청 처리 같은 고정 비용이 분산되어 RTF가 0.709에서 0.452까지 낮아졌습니다. 반면 Audio8은 세 입력에서 약 4.2–4.5를 기록했습니다.
 
@@ -270,7 +270,7 @@ CPU 환경에서는 결국 용도에 맞춰 선택할 수 있습니다.
 실제로 비교해 보니 이런 문제가 남았습니다.
 
 - 특이한 발성이나 속삭이는 음성은 일반적인 발성보다 유사도가 낮았습니다.
-- 남성·여성의 음역이 크게 어긋나는 후보가 만들어지기도 했습니다.
+- 남성, 여성의 음역이 크게 어긋나는 후보가 만들어지기도 했습니다.
 - 후보 범위를 실제 목소리 주변으로 제한해도 기계음을 완전히 제거하지는 못했습니다.
 - 레퍼런스에 배경 음악, 리버브, 다른 화자가 섞이면 결과가 빠르게 나빠졌습니다.
 

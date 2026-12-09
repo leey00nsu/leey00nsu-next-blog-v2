@@ -213,19 +213,19 @@ Listening is the fastest way to understand the difference. All three files below
 
 <AudioSample
   title="1. Original reference"
-  description="13.74 seconds · original MP3 · first 12 seconds used for Supertonic analysis"
+  description="13.74 seconds, original MP3, first 12 seconds used for Supertonic analysis"
   src="/posts/running-voice-cloning-tts-without-gpu/adam-reference.mp3"
 />
 
 <AudioSample
   title="2. Supertonic 3 output"
-  description="22.38 seconds · Oracle ARM64 · 5 steps · 44.1kHz mono WAV"
+  description="22.38 seconds, Oracle ARM64, 5 steps, 44.1kHz mono WAV"
   src="/posts/running-voice-cloning-tts-without-gpu/adam-supertonic3-oracle-steps5.wav"
 />
 
 <AudioSample
   title="3. Audio8 0.1B output"
-  description="13.37 seconds · Oracle Ampere A1 4 OCPU · top_k 1 · seed 42 · 44.1kHz mono WAV"
+  description="13.37 seconds, Oracle Ampere A1 4 OCPU, top_k 1, seed 42, 44.1kHz mono WAV"
   src="/posts/running-voice-cloning-tts-without-gpu/adam-audio8-01b-oracle-same-script.wav"
 />
 
@@ -237,12 +237,12 @@ I synthesized a single line, multiple lines, and a paragraph with the registered
 
 | Model | Resource limit | Input | Response time | Audio duration | RTF | Speed relative to playback |
 |---|---|---|---:|---:|---:|---:|
-| Supertonic 3 | 2 CPU cores · 4GB | One line, 27 chars | 3.36s | 4.74s | 0.709 | 1.41× |
-| Audio8 0.1B | 4 CPU cores · 6GB | One line, 27 chars | 14.12s | 3.20s | 4.406 | 0.23× |
-| Supertonic 3 | 2 CPU cores · 4GB | Multiple lines, 93 chars | 6.98s | 14.07s | 0.496 | 2.02× |
-| Audio8 0.1B | 4 CPU cores · 6GB | Multiple lines, 97 chars | 44.56s | 10.68s | 4.171 | 0.24× |
-| Supertonic 3 | 2 CPU cores · 4GB | Paragraph, 206 chars | 13.87s | 30.67s | 0.452 | 2.21× |
-| Audio8 0.1B | 4 CPU cores · 6GB | Paragraph, 215 chars | 101.32s | 22.76s | 4.452 | 0.22× |
+| Supertonic 3 | 2 CPU cores, 4GB | One line, 27 chars | 3.36s | 4.74s | 0.709 | 1.41× |
+| Audio8 0.1B | 4 CPU cores, 6GB | One line, 27 chars | 14.12s | 3.20s | 4.406 | 0.23× |
+| Supertonic 3 | 2 CPU cores, 4GB | Multiple lines, 93 chars | 6.98s | 14.07s | 0.496 | 2.02× |
+| Audio8 0.1B | 4 CPU cores, 6GB | Multiple lines, 97 chars | 44.56s | 10.68s | 4.171 | 0.24× |
+| Supertonic 3 | 2 CPU cores, 4GB | Paragraph, 206 chars | 13.87s | 30.67s | 0.452 | 2.21× |
+| Audio8 0.1B | 4 CPU cores, 6GB | Paragraph, 215 chars | 101.32s | 22.76s | 4.452 | 0.22× |
 
 ![RTF comparison of Supertonic 3 and Audio8 0.1B for one-line, multi-line, and paragraph inputs on Oracle ARM64](/public/posts/running-voice-cloning-tts-without-gpu/oracle-arm64-benchmark.en.svg)
 
